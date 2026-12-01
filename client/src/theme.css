@@ -1,0 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --font-display: "Sora", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #12100d;
+  --surface: #1c1915;
+  --surface2: #26221c;
+  --text: #f5efe4;
+  --dim: #a89c86;
+  --border: #3a342a;
+  --accent: #f0a832;
+  --accent-ink: #1c1503;
+  --coral: #e0684f;
+  --sky: #6db3d8;
+  --leaf: #7fb069;
+  --radius: 12px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: #efe9dd;
+    --surface: #faf6ec;
+    --surface2: #f0e8d8;
+    --text: #241d10;
+    --dim: #6f6350;
+    --border: #d8cdb4;
+    --accent: #c07f10;
+    --accent-ink: #fff8ea;
+  }
+}
+
+/* Phone tap targets: at least 32px tall. */
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2rem;
+  }
+}
+
+.font-display { font-family: var(--font-display); }
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* Timeline clip filmstrip sheen */
+.clip-block {
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0, transparent 10px,
+    rgba(0, 0, 0, 0.18) 10px, rgba(0, 0, 0, 0.18) 11px
+  );
+}
+
+@keyframes sparkle-pop {
+  0% { transform: scale(0.6) rotate(0deg); opacity: 0; }
+  40% { opacity: 1; }
+  100% { transform: scale(1.25) rotate(40deg); opacity: 0; }
+}
+.sparkle-star { animation: sparkle-pop 0.9s ease-in-out infinite alternate; }
+
+/* Visual-effects library overlays (preview stage) */
+@keyframes vfx-rise {
+  0% { transform: translateY(0) scale(0.7); opacity: 0; }
+  12% { opacity: 0.9; }
+  100% { transform: translateY(-340px) scale(1.15); opacity: 0; }
+}
+.vfx-bubble {
+  position: absolute;
+  bottom: -16px;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.12) 60%);
+  animation: vfx-rise 3.4s ease-in infinite;
+}
+@keyframes vfx-float-up {
+  0% { transform: translate(0, 0) rotate(-6deg) scale(0.8); opacity: 0; }
+  15% { opacity: 0.95; }
+  100% { transform: translate(14px, -320px) rotate(10deg) scale(1.1); opacity: 0; }
+}
+.vfx-heart { position: absolute; bottom: -12px; animation: vfx-float-up 3.8s ease-in infinite; }
+@keyframes vfx-spin-slow { to { transform: rotate(360deg); } }
+.vfx-rays { animation: vfx-spin-slow 26s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sparkle-star, .vfx-bubble, .vfx-heart, .vfx-rays { animation: none; }
+}

@@ -1,0 +1,15 @@
+node_modules/
+client/dist/
+server/dist/
+*.tsbuildinfo
+*.db
+*.db-shm
+*.db-wal
+blobs/
+.space-build/
+.space-build-cvm/
+.harness/
+audits/
+client/src/assets/audio/*.mp3
+client/src/assets/audio/sfx/*.mp3
+.env
